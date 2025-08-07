@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import '../styles/Login.css';
 
@@ -8,7 +7,7 @@ const roles = [
   { name: 'Delivery Staff', icon: '🚚' },
 ];
 
-function LoginPage() {
+function LoginPage({ onLogin }) {
   const [selectedRole, setSelectedRole] = useState(null);
   const [isRegistering, setIsRegistering] = useState(false);
   const [formData, setFormData] = useState({
@@ -34,38 +33,23 @@ function LoginPage() {
 
     if (isRegistering) {
       if (formData.password !== formData.confirmPassword) {
-        alert("Passwords do not match!");
+        alert('Passwords do not match!');
         return;
       }
 
-      // Registration API logic here (MongoDB)
-      alert(
-        `Registering ${formData.name} as ${selectedRole} with email: ${formData.email}`
-      );
-
-      // Example POST request (backend required)
-      /*
-      fetch('/api/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, role: selectedRole }),
-      }).then(...);
-      */
+      alert(`Registering ${formData.name} as ${selectedRole}`);
+      // Can later connect this to a backend API
 
     } else {
-      // Login API logic here (MongoDB)
-      alert(
-        `Logging in as ${selectedRole} with email: ${formData.email}`
-      );
+      alert(`Logged in as ${selectedRole}`);
+      
+      // Notify parent App.jsx
+      onLogin(selectedRole);
 
-      // Example POST request (backend required)
-      /*
-      fetch('/api/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: formData.email, password: formData.password }),
-      }).then(...);
-      */
+      // Redirect based on role
+      if (selectedRole === 'Admin') window.location.href = '/admin';
+      else if (selectedRole === 'Warehouse Manager') window.location.href = '/warehouse';
+      else if (selectedRole === 'Delivery Staff') window.location.href = '/delivery';
     }
   };
 
